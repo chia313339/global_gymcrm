@@ -20,6 +20,30 @@
 
 Nuxt 4 + Vue 3 + TypeScript + Tailwind（[Vristo 模板](vristo-nuxt-main/)為 UI 基底）｜pnpm + Turborepo monorepo｜zod schema 單一真相｜demo 期：瀏覽器內 MockProvider（IndexedDB）｜未來：GCP（Firebase Hosting / Cloud Run / Cloud SQL / Identity Platform / GCS）+ Terraform。
 
+## 執行 demo
+
+```bash
+# 一般：兩個獨立 app（mock 資料，離線）
+pnpm dev:crm        # http://localhost:3000   一鍵登入四角色
+pnpm dev:hub        # http://localhost:3001   mia@student.demo / OTP 123456
+
+# 單一 origin（跨平台 live 閉環：HUB 簽名 → CRM 即時看到）
+pnpm demo:serve     # CRM localhost:8080/  ·  HUB localhost:8080/hub/
+```
+
+## 進階：同一份前端，對「真實 HTTP 後端」執行（可延續性證明）
+
+證明 demo 不是拋棄式原型 —— 同一份頁面程式碼，切一個環境變數就從瀏覽器內 mock 換成真實 HTTP 後端，**零頁面改動**（ADR-002）：
+
+```bash
+pnpm --filter api start                                   # 啟動 RPC 後端（:8787，記憶體）
+NUXT_PUBLIC_API_MODE=http NUXT_PUBLIC_API_BASE_URL=http://localhost:8787 \
+  pnpm --filter crm generate                              # 以 http 模式建置 CRM
+npx serve -s apps/crm/.output/public                      # 開啟 → 所有資料來自 POST /rpc
+```
+
+`packages/api-client/tests/contract/dual-run.spec.ts` 對 MockProvider 與真實 HTTP 伺服器跑同一核心閉環並斷言結果一致。正式 M7 把 RPC 換成 REST、記憶體換成 Cloud SQL，但業務邏輯（`createServices`）不變。
+
 ## 用 Claude Code 開發
 
 本 repo 內建 skills 與記憶（[CLAUDE.md](CLAUDE.md)）。常用指令：
