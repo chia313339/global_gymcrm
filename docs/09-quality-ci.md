@@ -10,7 +10,7 @@
 | G2 | Typecheck | `pnpm typecheck`（vue-tsc） | 型別錯誤；schema 變更未同步到用處 | T-0.5 |
 | G3 | Unit/Component | `pnpm test`（vitest，覆蓋率門檻：packages 行覆蓋 ≥80%） | 業務規則回歸（扣堂、狀態機、分期試算、權限過濾） | T-0.5 起累積 |
 | G4 | 契約測試 | `pnpm test:contract`（vitest，api-client 對 provider 跑同一組行為測試） | mock 與未來 http provider 行為漂移 | T-1.4 |
-| G5 | i18n 完整性 | `pnpm i18n:check`（tooling/scripts/check-i18n.mjs） | 8 語系 key 不一致、佔位符不一致、空值、`<template>` 硬編碼 CJK | T-1.1 |
+| G5 | i18n 完整性 | `pnpm i18n:check`（tooling/scripts/check-i18n.mjs） | 8 語系 key 不一致、佔位符不一致、空值、`<template>` 硬編碼 CJK、**`t()` 引用不存在的 key**（防呆） | T-1.1 |
 | G6 | Seed 有效性 | `pnpm test --filter @gymcrm/mock-data`（seed 全量過 zod parse＋業務不變量：分期加總=價格、usedSessions=completed 數） | 示範資料壞掉導致 demo 當場出錯 | T-1.5 |
 | G7 | Build | `pnpm build`（turbo，crm+hub `nuxt generate`） | 打包失敗、SSR/SPA 相容問題 | T-0.2 |
 | G8 | E2E + RWD | `pnpm e2e`（Playwright；projects：crm-desktop 1280、crm-mobile 375、hub-mobile 375、hub-desktop 1280） | 關鍵路徑壞掉；**任何 viewport 出現 body 水平捲動即 fail（全域 fixture 斷言）**；console error 即 fail | T-0.7 起累積 |

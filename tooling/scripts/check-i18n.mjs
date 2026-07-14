@@ -97,6 +97,34 @@ if (fs.existsSync(appsDir)) {
     console.log(`✓ 硬編碼掃描完成（${scanned} 個 .vue 檔）`);
 }
 
+// ---------- 3) 靜態 t() key 存在性（防呆：t('x.y') 引用的 key 必須存在於 zh-TW） ----------
+if (fs.existsSync(basePath)) {
+    const baseFlat = new Set();
+    const walkKeys = (o, p = '') => Object.entries(o).forEach(([k, v]) => (v !== null && typeof v === 'object' ? walkKeys(v, `${p}${k}.`) : baseFlat.add(`${p}${k}`)));
+    walkKeys(JSON.parse(fs.readFileSync(basePath, 'utf8')));
+
+    const scanKeys = (dir) =>
+        fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+            const fp = path.join(dir, e.name);
+            if (e.isDirectory()) {
+                if (!/node_modules|\.nuxt|\.output/.test(fp)) scanKeys(fp);
+                return;
+            }
+            if (!/\.(vue|ts)$/.test(e.name)) return;
+            const src = fs.readFileSync(fp, 'utf8');
+            for (const m of src.matchAll(/[^\w]t\(\s*['"]([a-zA-Z][\w]*(?:\.[\w]+)+)['"]/g)) {
+                if (!baseFlat.has(m[1])) fail(`引用不存在的 i18n key「${m[1]}」：${path.relative(ROOT, fp)}`);
+            }
+        });
+    for (const app of fs.existsSync(appsDir) ? fs.readdirSync(appsDir).filter((d) => !d.startsWith('.')) : []) {
+        for (const sub of ['pages', 'components', 'composables']) {
+            const dir = path.join(appsDir, app, sub);
+            if (fs.existsSync(dir)) scanKeys(dir);
+        }
+    }
+    if (!failed) console.log('✓ 靜態 t() key 存在性檢查通過');
+}
+
 if (failed) {
     console.error('\n✗ i18n 檢查未通過 — 規範見 docs/05-i18n.md，修復用 gen-i18n.mjs / .claude/skills/i18n-sync');
     process.exit(1);
