@@ -244,7 +244,15 @@
     "internalNote": "内部メモ（非公開）",
     "duration": "時間 (分)",
     "feedback": "生徒フィードバック",
-    "saved": "記録を保存"
+    "saved": "記録を保存",
+    "mChest": "胸",
+    "mBack": "背中",
+    "mLegs": "脚",
+    "mShoulders": "肩",
+    "mArms": "腕",
+    "mCore": "体幹",
+    "mFullBody": "全身",
+    "progress": "進歩"
   },
   "finance": {
     "title": "財務管理",

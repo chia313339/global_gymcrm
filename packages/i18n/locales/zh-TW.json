@@ -244,7 +244,15 @@
     "internalNote": "內部備註（學生不可見）",
     "duration": "時間 (分)",
     "feedback": "學生回饋",
-    "saved": "已儲存訓練紀錄"
+    "saved": "已儲存訓練紀錄",
+    "mChest": "胸",
+    "mBack": "背",
+    "mLegs": "腿",
+    "mShoulders": "肩",
+    "mArms": "手臂",
+    "mCore": "核心",
+    "mFullBody": "全身",
+    "progress": "進步"
   },
   "finance": {
     "title": "財務管理",

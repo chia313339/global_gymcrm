@@ -244,7 +244,15 @@
     "internalNote": "内部备注（学员不可见）",
     "duration": "时间 (分)",
     "feedback": "学员回馈",
-    "saved": "已保存训练记录"
+    "saved": "已保存训练记录",
+    "mChest": "胸",
+    "mBack": "背",
+    "mLegs": "腿",
+    "mShoulders": "肩",
+    "mArms": "手臂",
+    "mCore": "核心",
+    "mFullBody": "全身",
+    "progress": "进步"
   },
   "finance": {
     "title": "财务管理",

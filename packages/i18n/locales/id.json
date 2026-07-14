@@ -244,7 +244,15 @@
     "internalNote": "Catatan internal (tersembunyi)",
     "duration": "Durasi (menit)",
     "feedback": "Umpan balik murid",
-    "saved": "Tersimpan"
+    "saved": "Tersimpan",
+    "mChest": "Dada",
+    "mBack": "Punggung",
+    "mLegs": "Kaki",
+    "mShoulders": "Bahu",
+    "mArms": "Lengan",
+    "mCore": "Inti",
+    "mFullBody": "Seluruh tubuh",
+    "progress": "Kemajuan"
   },
   "finance": {
     "title": "Keuangan",

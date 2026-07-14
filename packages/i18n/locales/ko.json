@@ -244,7 +244,15 @@
     "internalNote": "내부 메모(비공개)",
     "duration": "시간 (분)",
     "feedback": "수강생 피드백",
-    "saved": "기록 저장됨"
+    "saved": "기록 저장됨",
+    "mChest": "가슴",
+    "mBack": "등",
+    "mLegs": "다리",
+    "mShoulders": "어깨",
+    "mArms": "팔",
+    "mCore": "코어",
+    "mFullBody": "전신",
+    "progress": "진전"
   },
   "finance": {
     "title": "재무 관리",

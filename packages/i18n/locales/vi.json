@@ -244,7 +244,15 @@
     "internalNote": "Ghi chú nội bộ (ẩn)",
     "duration": "Thời lượng (phút)",
     "feedback": "Phản hồi học viên",
-    "saved": "Đã lưu"
+    "saved": "Đã lưu",
+    "mChest": "Ngực",
+    "mBack": "Lưng",
+    "mLegs": "Chân",
+    "mShoulders": "Vai",
+    "mArms": "Tay",
+    "mCore": "Cơ lõi",
+    "mFullBody": "Toàn thân",
+    "progress": "Tiến bộ"
   },
   "finance": {
     "title": "Tài chính",
