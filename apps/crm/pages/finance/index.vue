@@ -31,6 +31,7 @@
             <template #cell-status="{ row }">
                 <span v-if="row.status === 'voided'" class="text-xs text-danger line-through">{{ $t('finance.voided') }}</span>
                 <button v-else-if="can('finance.void')" type="button" class="btn btn-sm btn-outline-danger" @click.stop="voidEntry(String(row.id))">{{ $t('finance.void') }}</button>
+                <span v-else />
             </template>
             <template #card="{ row }">
                 <div class="flex items-center justify-between">

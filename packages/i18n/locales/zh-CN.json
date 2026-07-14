@@ -32,6 +32,8 @@
     "saveFailed": "保存失败",
     "required": "必填",
     "optional": "选填",
+    "date": "日期",
+    "time": "时间",
     "today": "今天",
     "week": "周",
     "month": "月",

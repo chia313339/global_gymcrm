@@ -32,6 +32,8 @@
     "saveFailed": "保存に失敗",
     "required": "必須",
     "optional": "任意",
+    "date": "日付",
+    "time": "時刻",
     "today": "今日",
     "week": "週",
     "month": "月",

@@ -32,6 +32,8 @@
     "saveFailed": "Gagal menyimpan",
     "required": "Wajib",
     "optional": "Opsional",
+    "date": "Tanggal",
+    "time": "Waktu",
     "today": "Hari ini",
     "week": "Minggu",
     "month": "Bulan",

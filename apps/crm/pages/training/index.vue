@@ -14,7 +14,7 @@
                 <span v-if="row.summary" class="text-xs">{{ row.summary }}</span>
                 <span v-else class="text-xs text-warning">{{ $t('training.noRecord') }}</span>
             </template>
-            <template #cell-rating="{ row }"><span v-if="row.rating">★ {{ row.rating }}</span></template>
+            <template #cell-rating="{ row }">{{ row.rating ? `★ ${row.rating}` : '·' }}</template>
             <template #cell-signed="{ row }">{{ (row.booking as any).signed ? '✍️' : '—' }}</template>
         </g-data-table>
     </div>

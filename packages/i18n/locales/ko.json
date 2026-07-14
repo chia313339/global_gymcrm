@@ -32,6 +32,8 @@
     "saveFailed": "저장 실패",
     "required": "필수",
     "optional": "선택",
+    "date": "날짜",
+    "time": "시간",
     "today": "오늘",
     "week": "주",
     "month": "월",

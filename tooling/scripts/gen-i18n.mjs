@@ -46,6 +46,8 @@ const D = {
     saveFailed: ['儲存失敗', '保存失败', 'Save failed', 'Lưu thất bại', 'บันทึกไม่สำเร็จ', 'Gagal menyimpan', '保存に失敗', '저장 실패'],
     required: ['必填', '必填', 'Required', 'Bắt buộc', 'จำเป็น', 'Wajib', '必須', '필수'],
     optional: ['選填', '选填', 'Optional', 'Tùy chọn', 'ไม่บังคับ', 'Opsional', '任意', '선택'],
+    date: ['日期', '日期', 'Date', 'Ngày', 'วันที่', 'Tanggal', '日付', '날짜'],
+    time: ['時間', '时间', 'Time', 'Giờ', 'เวลา', 'Waktu', '時刻', '시간'],
     today: ['今天', '今天', 'Today', 'Hôm nay', 'วันนี้', 'Hari ini', '今日', '오늘'],
     week: ['週', '周', 'Week', 'Tuần', 'สัปดาห์', 'Minggu', '週', '주'],
     month: ['月', '月', 'Month', 'Tháng', 'เดือน', 'Bulan', '月', '월'],

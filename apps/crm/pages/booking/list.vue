@@ -18,9 +18,7 @@
             <template #cell-startAt="{ row }">{{ fdate(String(row.startAt), true) }}</template>
             <template #cell-studentNames="{ row }">{{ (row.studentNames as string[]).join(', ') }}</template>
             <template #cell-status="{ row }"><g-status-badge :label="bkLabel(String(row.status))" :tone="bkTone(String(row.status))" /></template>
-            <template #cell-signed="{ row }">
-                <span v-if="row.status === 'completed'">{{ row.signed ? '✍️' : '—' }}</span>
-            </template>
+            <template #cell-signed="{ row }">{{ row.status === 'completed' ? (row.signed ? '✍️' : '—') : '·' }}</template>
         </g-data-table>
     </div>
 </template>

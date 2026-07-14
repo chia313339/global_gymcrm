@@ -32,6 +32,8 @@
     "saveFailed": "Save failed",
     "required": "Required",
     "optional": "Optional",
+    "date": "Date",
+    "time": "Time",
     "today": "Today",
     "week": "Week",
     "month": "Month",
