@@ -6,7 +6,7 @@
             </template>
         </g-page-header>
 
-        <g-data-table :columns="columns" :rows="rows" :loading="loading" :error="error" row-clickable @retry="load" @row-click="(r) => go(String(r.id))">
+        <g-data-table :columns="columns" :rows="rows" :loading="loading" :error="error" row-clickable @retry="load" @row-click="(r: Record<string, unknown>) => go(String(r.id))">
             <template #cell-name="{ row }">
                 <div class="flex items-center gap-2">
                     <span class="grid h-8 w-8 place-content-center rounded-full text-xs font-bold text-white" :style="{ background: row.calendarColor }">{{ String(row.name).slice(0, 1) }}</span>

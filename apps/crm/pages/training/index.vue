@@ -8,7 +8,7 @@
             </div>
         </div>
 
-        <g-data-table :columns="columns" :rows="rows" :loading="loading" :error="error" :total="total" :page="page" row-clickable @retry="reload" @row-click="(r) => go(r)" @update:page="(p) => { page = p; reload(); }">
+        <g-data-table :columns="columns" :rows="rows" :loading="loading" :error="error" :total="total" :page="page" row-clickable @retry="reload" @row-click="(r: Record<string, unknown>) => go(r)" @update:page="(p: number) => { page = p; reload(); }">
             <template #cell-date="{ row }">{{ fdate(String((row.booking as any).startAt), true) }}</template>
             <template #cell-summary="{ row }">
                 <span v-if="row.summary" class="text-xs">{{ row.summary }}</span>

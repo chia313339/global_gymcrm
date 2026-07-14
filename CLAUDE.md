@@ -6,7 +6,10 @@
 
 - 進度看 `tasks/BOARD.md`（唯一狀態來源）；開發流程照 `docs/10-workflow.md`。
 - 「執行下一個任務」→ 用 `dev-task` skill。規格疑義以 `docs/` 為準，不要自己發明。
-- 目前階段：**M0 完成，下一步 M1**。技術棧已定：Nuxt 4（^4.4.8）＋ @nuxtjs/i18n v10（locale 檔在 `apps/*/i18n/locales/`）＋ pinia 3 —— 版本緣由見 ADR-007，不要降版。
+- 目前階段：**M0–M5 核心完成，雙平台可離線 demo**。`pnpm verify` 全綠、e2e 8/8。下一步 M6 打磨（demo 腳本 e2e、空/錯誤態、seed v2）。
+- 技術棧已定：Nuxt 4（^4.4.8）＋ @nuxtjs/i18n v10 + pinia 3 —— ADR-007，不要降版。
+- i18n：locale 由 `tooling/scripts/gen-i18n.mjs` 單一主字典產生 `packages/i18n/locales/{locale}.json`（改文案改這裡再 `pnpm i18n:gen`）；apps 透過 `i18n/i18n.config.ts` 匯入。
+- app tsconfig 關閉 `noUncheckedIndexedAccess`（與 packages 一致，見兩 app nuxt.config typescript 設定）。
 - 尚無 GitHub remote：T-0.6 的 PR/branch protection 驗證擱置中，建 remote 後補做。
 
 ## 硬規則（違反 = review 退回，多數有 CI gate 擋）

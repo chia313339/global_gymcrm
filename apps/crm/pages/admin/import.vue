@@ -75,7 +75,7 @@
     }
     function downloadTemplate() {
         const line = headers.value.map((h) => h.label + (h.required ? '*' : '')).join(',');
-        const blob = new Blob(['﻿' + line + '\n'], { type: 'text/csv' });
+        const blob = new Blob(['\ufeff' + line + '\n'], { type: 'text/csv' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -87,7 +87,7 @@
         const file = (e.target as HTMLInputElement).files?.[0];
         if (!file) return;
         const text = await file.text();
-        const lines = text.replace(/^﻿/, '').trim().split('\n');
+        const lines = text.replace(/^\ufeff/, '').trim().split('\n');
         const cols = lines[0].split(',').map((c) => c.replace('*', '').trim());
         // 對應 header label → key
         const labelToKey = new Map(headers.value.map((h) => [h.label, h.key]));

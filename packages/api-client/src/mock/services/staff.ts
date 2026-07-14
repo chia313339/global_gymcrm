@@ -75,7 +75,7 @@ export function createStaffService(engine: MockEngine) {
                 email,
                 phone: input.phone,
                 status: 'invited',
-                calendarColor: colors[engine.all('staff').length % colors.length],
+                calendarColor: colors[engine.all('staff').length % colors.length] ?? '#4361ee',
                 custom: input.custom ?? {},
             };
             engine.save('staff', staff);

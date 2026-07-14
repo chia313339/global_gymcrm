@@ -32,8 +32,8 @@
             :page-size="20"
             row-clickable
             @retry="reload"
-            @row-click="(r) => go(String(r.id))"
-            @update:page="(p) => { page = p; reload(); }"
+            @row-click="(r: Record<string, unknown>) => go(String(r.id))"
+            @update:page="(p: number) => { page = p; reload(); }"
         >
             <template #cell-name="{ row }">
                 <div class="flex items-center gap-2">

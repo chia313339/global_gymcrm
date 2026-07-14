@@ -31,8 +31,8 @@
             :page="page"
             row-clickable
             @retry="reload"
-            @row-click="(r) => go(String(r.id))"
-            @update:page="(p) => { page = p; reload(); }"
+            @row-click="(r: Record<string, unknown>) => go(String(r.id))"
+            @update:page="(p: number) => { page = p; reload(); }"
         >
             <template #cell-no="{ row }">
                 <div class="font-mono text-xs font-semibold">{{ row.no }}</div>

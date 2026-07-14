@@ -21,7 +21,7 @@
                     <input
                         v-for="(d, i) in 6"
                         :key="i"
-                        :ref="(el) => (inputs[i] = el as HTMLInputElement)"
+                        :ref="(el: unknown) => (inputs[i] = el as HTMLInputElement)"
                         v-model="digits[i]"
                         type="text"
                         inputmode="numeric"

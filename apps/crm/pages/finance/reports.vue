@@ -65,6 +65,6 @@
     }));
 
     onMounted(async () => {
-        report.value = await api.finance.monthlyReport(6);
+        report.value = (await api.finance.monthlyReport(6)).rows;
     });
 </script>

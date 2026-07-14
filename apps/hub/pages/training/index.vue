@@ -15,7 +15,7 @@
                     </div>
                     <div class="text-right">
                         <span class="rounded-full px-2 py-0.5 text-xs" :class="statusCls(s.status)">{{ bkLabel(s.status) }}</span>
-                        <div v-if="s.status === 'completed'" class="mt-1 text-xs">{{ s.signed ? '✍️' : (readonly ? '' : '🔴') }} <span v-if="s.rating">★{{ s.rating }}</span></div>
+                        <div v-if="s.status === 'completed'" class="mt-1 text-xs">{{ s.signed ? '✍️' : (viewReadonly ? '' : '🔴') }} <span v-if="s.rating">★{{ s.rating }}</span></div>
                     </div>
                 </div>
             </NuxtLink>
@@ -35,7 +35,7 @@
     const filter = ref<'all' | 'completed' | 'unsigned' | 'scheduled'>('all');
     const sessions = ref<{ id: string; startAt: string; courseTypeName: string; coachName: string; status: string; signed: boolean; rating?: number }[]>([]);
     const loading = ref(true);
-    const readonly = ref(false);
+    const viewReadonly = ref(false);
 
     const filters = computed(() => [
         { key: 'all' as const, label: t('hub.tabAll') },
@@ -50,7 +50,7 @@
         loading.value = true;
         try {
             const ctx = await api.hub.context();
-            readonly.value = ctx.viewing.readonly;
+            viewReadonly.value = ctx.viewing.readonly;
             sessions.value = await api.hub.sessions({ filter: filter.value });
         } finally {
             loading.value = false;

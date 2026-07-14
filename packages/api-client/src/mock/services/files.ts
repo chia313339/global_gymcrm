@@ -22,7 +22,7 @@ function builtinSvg(ref: string): string {
     }
     // 形象照：漸層 + 啞鈴剪影
     const hues = [222, 262, 152, 38, 200, 350];
-    const h = hues[seedNum % hues.length];
+    const h = hues[seedNum % hues.length] ?? 222;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},70%,55%)"/><stop offset="1" stop-color="hsl(${(h + 40) % 360},65%,40%)"/></linearGradient></defs><rect width="600" height="750" fill="url(#g)"/><g fill="white" opacity="0.85" transform="translate(300 340)"><circle r="70" cy="-90"/><path d="M-90 30 a90 90 0 0 1 180 0 v120 h-180 z"/></g><g stroke="white" stroke-width="16" opacity="0.5" stroke-linecap="round"><line x1="180" y1="600" x2="420" y2="600"/><rect x="140" y="570" width="34" height="60" rx="8" fill="white" stroke="none"/><rect x="426" y="570" width="34" height="60" rx="8" fill="white" stroke="none"/></g></svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

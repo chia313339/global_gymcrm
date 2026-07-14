@@ -1,4 +1,6 @@
 export default defineNuxtConfig({
+    // 與 packages/config tsconfig 對齊（不啟用 noUncheckedIndexedAccess）
+    typescript: { tsConfig: { compilerOptions: { noUncheckedIndexedAccess: false } } },
     // 純靜態 SPA（Firebase Hosting / 離線 demo）— docs/adr/ADR-002-mock-first.md
     ssr: false,
 

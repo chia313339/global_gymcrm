@@ -201,7 +201,7 @@ export function createFinanceService(engine: MockEngine) {
                 branchId: contract.branchId,
                 date,
                 kind: 'income',
-                categoryId: engine.all('ledgerCategories').find((c) => c.system && c.kind === 'income')?.id ?? engine.all('ledgerCategories')[0].id,
+                categoryId: engine.all('ledgerCategories').find((c) => c.system && c.kind === 'income')?.id ?? engine.all('ledgerCategories')[0]?.id ?? '',
                 amount,
                 paymentMethod: input.paymentMethod,
                 studentId: contract.studentId,
