@@ -37,12 +37,14 @@ pnpm demo:serve     # CRM localhost:8080/  ·  HUB localhost:8080/hub/
 
 ```bash
 pnpm --filter api start                                   # 啟動 RPC 後端（:8787，記憶體）
-NUXT_PUBLIC_API_MODE=http NUXT_PUBLIC_API_BASE_URL=http://localhost:8787 \
-  pnpm --filter crm generate                              # 以 http 模式建置 CRM
-npx serve -s apps/crm/.output/public                      # 開啟 → 所有資料來自 POST /rpc
+
+# CRM 或 HUB 皆可 http 模式建置，UI 完全相同、資料全走 POST /rpc（零頁面改動）
+NUXT_PUBLIC_API_MODE=http NUXT_PUBLIC_API_BASE_URL=http://localhost:8787 pnpm --filter crm generate
+NUXT_PUBLIC_API_MODE=http NUXT_PUBLIC_API_BASE_URL=http://localhost:8787 pnpm --filter hub generate
+npx serve -s apps/crm/.output/public                      # 開啟 → 每個請求都是打後端
 ```
 
-`packages/api-client/tests/contract/dual-run.spec.ts` 對 MockProvider 與真實 HTTP 伺服器跑同一核心閉環並斷言結果一致。正式 M7 把 RPC 換成 REST、記憶體換成 Cloud SQL，但業務邏輯（`createServices`）不變。
+`packages/api-client/tests/contract/dual-run.spec.ts` 對 MockProvider 與真實 HTTP 伺服器跑**兩平台**核心閉環（CRM 建約→完課扣堂→收款；HUB view-as 唯讀）並斷言結果一致；兩平台 UI 亦皆經瀏覽器實測在 http 模式下運行。正式 M7 把 RPC 換成 REST、記憶體換成 Cloud SQL，但業務邏輯（`createServices`）不變。
 
 ## 用 Claude Code 開發
 
