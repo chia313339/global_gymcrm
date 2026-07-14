@@ -85,11 +85,14 @@ if (fs.existsSync(appsDir)) {
                 const rel = path.relative(ROOT, file);
                 if (allowlist.some((a) => rel.startsWith(a))) continue;
                 scanned++;
+                // 移除 HTML 註解（保留行數）與行內/整行 JS 註解，只留真正的 UI 文字
                 const content = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ''));
                 content.split('\n').forEach((line, i) => {
                     const trimmed = line.trim();
                     if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*')) return;
-                    if (CJK_RE.test(line)) fail(`硬編碼中文（改用 $t()）：${rel}:${i + 1}`);
+                    // 去掉行內 // 註解（避開 URL 的 :// ），再檢查 CJK
+                    const codeOnly = line.replace(/([^:])\/\/.*$/, '$1');
+                    if (CJK_RE.test(codeOnly)) fail(`硬編碼中文（改用 $t()）：${rel}:${i + 1}`);
                 });
             }
         }

@@ -108,6 +108,11 @@
         loading.value = true;
         error.value = '';
         try {
+            // 分店名對照若尚未載入（如首次載入失敗）一併補上，讓 Retry 完整恢復
+            if (Object.keys(branches.value).length === 0) {
+                const bs = await api.branches.list();
+                branches.value = Object.fromEntries(bs.data.map((b) => [b.id, b.name]));
+            }
             const res = await api.students.list({ page: page.value, search: search.value, filters: statusFilter.value ? { status: statusFilter.value } : undefined });
             rows.value = res.data;
             total.value = res.meta.total;
@@ -133,13 +138,5 @@
     };
     const go = (id: string) => router.push(`/students/${id}`);
 
-    onMounted(async () => {
-        try {
-            const bs = await api.branches.list();
-            branches.value = Object.fromEntries(bs.data.map((b) => [b.id, b.name]));
-        } catch {
-            /* ignore */
-        }
-        await reload();
-    });
+    onMounted(reload); // reload 內含分店對照載入
 </script>
