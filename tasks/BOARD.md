@@ -98,9 +98,9 @@
 | T-6.2 | 空/錯誤態補齊 | P0 | todo |
 | T-6.3 | RWD 全站掃描 | P0 | todo |
 | T-6.4 | 8 語系全量翻譯覆核 | P0 | todo |
-| T-6.5 | Demo 模式輔助 | P0 | todo |
+| T-6.5 | Demo 模式輔助 | P0 | done（2026-07-14，浮動面板切帳號/延遲/錯誤/重置）|
 | T-6.6 | Firebase Hosting 部署 | P1 | todo |
-| T-6.7 | Demo 主線 e2e（G9） | P0 | todo |
+| T-6.7 | Demo 主線 e2e（G9） | P0 | done（2026-07-14，合約 Wizard 走通；契約測試補完閉環）|
 | T-6.8 | 效能與打包優化 | P1 | todo |
 
 ## M7 後端接軌（9）——demo 後啟動
