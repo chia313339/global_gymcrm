@@ -379,6 +379,16 @@
     "validUntil": "有効期限",
     "lowSessionHint": "残りわずか — 更新をトレーナーに"
   },
+  "demo": {
+    "panel": "デモパネル",
+    "resetData": "デモデータをリセット",
+    "resetConfirm": "全デモデータをリセット？",
+    "quickSwitch": "アカウント切替",
+    "latency": "遅延シミュレート",
+    "failInjection": "エラー注入",
+    "on": "オン",
+    "off": "オフ"
+  },
   "errors": {
     "UNAUTHORIZED": "再度ログインしてください",
     "FORBIDDEN": "権限がありません",

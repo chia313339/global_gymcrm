@@ -50,6 +50,7 @@
                     </NuxtLink>
                 </div>
             </nav>
+            <demo-panel />
         </div>
     </div>
 </template>

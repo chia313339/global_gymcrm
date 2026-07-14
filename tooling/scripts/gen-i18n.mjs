@@ -393,6 +393,16 @@ const D = {
     validUntil: ['效期至', '有效期至', 'Valid until', 'Hiệu lực đến', 'ใช้ได้ถึง', 'Berlaku hingga', '有効期限', '유효기간'],
     lowSessionHint: ['快用完了，記得找教練續約', '快用完了，记得找教练续约', 'Running low — ask your coach to renew', 'Sắp hết — hỏi HLV để gia hạn', 'ใกล้หมด — ขอเทรนเนอร์ต่ออายุ', 'Hampir habis — minta pelatih perpanjang', '残りわずか — 更新をトレーナーに', '거의 다 됐어요 — 재계약 문의'],
   },
+  demo: {
+    panel: ['Demo 控制台', 'Demo 控制台', 'Demo panel', 'Bảng demo', 'แผงเดโม', 'Panel demo', 'デモパネル', '데모 패널'],
+    resetData: ['重置示範資料', '重置演示数据', 'Reset demo data', 'Đặt lại dữ liệu demo', 'รีเซ็ตข้อมูลเดโม', 'Reset data demo', 'デモデータをリセット', '데모 데이터 초기화'],
+    resetConfirm: ['確定重置所有示範資料？', '确定重置所有演示数据？', 'Reset all demo data?', 'Đặt lại toàn bộ dữ liệu demo?', 'รีเซ็ตข้อมูลเดโมทั้งหมด?', 'Reset semua data demo?', '全デモデータをリセット？', '모든 데모 데이터를 초기화?'],
+    quickSwitch: ['快速切換帳號', '快速切换账号', 'Quick account switch', 'Chuyển tài khoản nhanh', 'สลับบัญชีด่วน', 'Ganti akun cepat', 'アカウント切替', '계정 빠른 전환'],
+    latency: ['模擬延遲', '模拟延迟', 'Simulated latency', 'Độ trễ mô phỏng', 'จำลองความหน่วง', 'Latensi simulasi', '遅延シミュレート', '지연 시뮬레이션'],
+    failInjection: ['模擬失敗', '模拟失败', 'Error injection', 'Mô phỏng lỗi', 'จำลองข้อผิดพลาด', 'Injeksi error', 'エラー注入', '오류 주입'],
+    on: ['開', '开', 'On', 'Bật', 'เปิด', 'Nyala', 'オン', '켜짐'],
+    off: ['關', '关', 'Off', 'Tắt', 'ปิด', 'Mati', 'オフ', '꺼짐'],
+  },
   errors: {
     UNAUTHORIZED: ['請重新登入', '请重新登录', 'Please sign in again', 'Vui lòng đăng nhập lại', 'กรุณาเข้าสู่ระบบอีกครั้ง', 'Silakan masuk lagi', '再度ログインしてください', '다시 로그인하세요'],
     FORBIDDEN: ['你沒有權限執行此操作', '你没有权限执行此操作', 'You do not have permission', 'Bạn không có quyền', 'คุณไม่มีสิทธิ์', 'Anda tidak punya izin', '権限がありません', '권한이 없습니다'],

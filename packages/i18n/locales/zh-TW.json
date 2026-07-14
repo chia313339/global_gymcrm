@@ -379,6 +379,16 @@
     "validUntil": "效期至",
     "lowSessionHint": "快用完了，記得找教練續約"
   },
+  "demo": {
+    "panel": "Demo 控制台",
+    "resetData": "重置示範資料",
+    "resetConfirm": "確定重置所有示範資料？",
+    "quickSwitch": "快速切換帳號",
+    "latency": "模擬延遲",
+    "failInjection": "模擬失敗",
+    "on": "開",
+    "off": "關"
+  },
   "errors": {
     "UNAUTHORIZED": "請重新登入",
     "FORBIDDEN": "你沒有權限執行此操作",

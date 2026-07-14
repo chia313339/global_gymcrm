@@ -379,6 +379,16 @@
     "validUntil": "유효기간",
     "lowSessionHint": "거의 다 됐어요 — 재계약 문의"
   },
+  "demo": {
+    "panel": "데모 패널",
+    "resetData": "데모 데이터 초기화",
+    "resetConfirm": "모든 데모 데이터를 초기화?",
+    "quickSwitch": "계정 빠른 전환",
+    "latency": "지연 시뮬레이션",
+    "failInjection": "오류 주입",
+    "on": "켜짐",
+    "off": "꺼짐"
+  },
   "errors": {
     "UNAUTHORIZED": "다시 로그인하세요",
     "FORBIDDEN": "권한이 없습니다",

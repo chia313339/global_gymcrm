@@ -77,6 +77,7 @@
                 </div>
             </div>
         </div>
+        <demo-panel />
     </div>
 </template>
 <script setup lang="ts">

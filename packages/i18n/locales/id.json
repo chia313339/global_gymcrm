@@ -379,6 +379,16 @@
     "validUntil": "Berlaku hingga",
     "lowSessionHint": "Hampir habis — minta pelatih perpanjang"
   },
+  "demo": {
+    "panel": "Panel demo",
+    "resetData": "Reset data demo",
+    "resetConfirm": "Reset semua data demo?",
+    "quickSwitch": "Ganti akun cepat",
+    "latency": "Latensi simulasi",
+    "failInjection": "Injeksi error",
+    "on": "Nyala",
+    "off": "Mati"
+  },
   "errors": {
     "UNAUTHORIZED": "Silakan masuk lagi",
     "FORBIDDEN": "Anda tidak punya izin",

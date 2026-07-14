@@ -379,6 +379,16 @@
     "validUntil": "Valid until",
     "lowSessionHint": "Running low — ask your coach to renew"
   },
+  "demo": {
+    "panel": "Demo panel",
+    "resetData": "Reset demo data",
+    "resetConfirm": "Reset all demo data?",
+    "quickSwitch": "Quick account switch",
+    "latency": "Simulated latency",
+    "failInjection": "Error injection",
+    "on": "On",
+    "off": "Off"
+  },
   "errors": {
     "UNAUTHORIZED": "Please sign in again",
     "FORBIDDEN": "You do not have permission",

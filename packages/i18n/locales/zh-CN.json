@@ -379,6 +379,16 @@
     "validUntil": "有效期至",
     "lowSessionHint": "快用完了，记得找教练续约"
   },
+  "demo": {
+    "panel": "Demo 控制台",
+    "resetData": "重置演示数据",
+    "resetConfirm": "确定重置所有演示数据？",
+    "quickSwitch": "快速切换账号",
+    "latency": "模拟延迟",
+    "failInjection": "模拟失败",
+    "on": "开",
+    "off": "关"
+  },
   "errors": {
     "UNAUTHORIZED": "请重新登录",
     "FORBIDDEN": "你没有权限执行此操作",

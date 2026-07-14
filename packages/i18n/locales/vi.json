@@ -379,6 +379,16 @@
     "validUntil": "Hiệu lực đến",
     "lowSessionHint": "Sắp hết — hỏi HLV để gia hạn"
   },
+  "demo": {
+    "panel": "Bảng demo",
+    "resetData": "Đặt lại dữ liệu demo",
+    "resetConfirm": "Đặt lại toàn bộ dữ liệu demo?",
+    "quickSwitch": "Chuyển tài khoản nhanh",
+    "latency": "Độ trễ mô phỏng",
+    "failInjection": "Mô phỏng lỗi",
+    "on": "Bật",
+    "off": "Tắt"
+  },
   "errors": {
     "UNAUTHORIZED": "Vui lòng đăng nhập lại",
     "FORBIDDEN": "Bạn không có quyền",
