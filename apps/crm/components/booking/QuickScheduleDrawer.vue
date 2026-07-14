@@ -19,7 +19,7 @@
             <div v-if="form.studentId">
                 <label class="mb-1 block text-sm font-semibold">{{ $t('nav.contracts') }}</label>
                 <select v-model="form.contractId" class="form-select" @change="onContract">
-                    <option value="">— {{ $t('contracts.statusTrial') }} —</option>
+                    <option value="">— {{ $t('students.statusTrial') }} —</option>
                     <option v-for="c in contracts" :key="c.id" :value="c.id">{{ c.courseTypeName }} ({{ $t('common.remainingSessions', { count: c.remaining }) }})</option>
                 </select>
             </div>
