@@ -1,0 +1,28 @@
+# dependencies / caches
+node_modules/
+.pnpm-store/
+.turbo/
+.cache/
+
+# nuxt / build outputs
+.nuxt/
+.output/
+dist/
+
+# tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# env（範例檔除外）
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json

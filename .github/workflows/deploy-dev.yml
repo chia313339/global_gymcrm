@@ -1,0 +1,51 @@
+# Dev 部署（Firebase Hosting ×2 site）—— T-6.6 啟用
+# 啟用前置（一次性）：
+#   1. GCP/Firebase dev project 建立兩個 hosting site：gymcrm-crm-dev、gymcrm-hub-dev
+#   2. 建立部署用 Service Account，金鑰存 repo secret：FIREBASE_SERVICE_ACCOUNT_DEV
+#   3. repo variable：FIREBASE_PROJECT_ID_DEV
+#   4. 將下方 workflow_dispatch 之外再開 push(main) 觸發（見註解）
+# 在完成 T-6.6 前，本 workflow 僅能手動觸發且會在缺 secret 時提前結束。
+
+name: Deploy Dev
+
+on:
+  workflow_dispatch:
+  # push:            # T-6.6 完成後解除註解，main 綠燈自動部署
+  #   branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets configured
+        run: |
+          if [ -z "${{ secrets.FIREBASE_SERVICE_ACCOUNT_DEV }}" ]; then
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT_DEV 未設定，跳過部署（見檔頭啟用步驟）"
+            exit 1
+          fi
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build (mock mode for demo)
+        run: |
+          NUXT_PUBLIC_API_MODE=mock NUXT_PUBLIC_DEMO_MODE=1 pnpm --filter crm generate
+          NUXT_PUBLIC_API_MODE=mock NUXT_PUBLIC_DEMO_MODE=1 pnpm --filter hub generate
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DEV }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID_DEV }}
+          target: gymcrm-crm-dev
+          channelId: live
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DEV }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID_DEV }}
+          target: gymcrm-hub-dev
+          channelId: live

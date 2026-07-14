@@ -1,0 +1,103 @@
+# 品質門檻 CI —— 規格見 docs/09-quality-ci.md（G1–G9 門檻目錄）
+# 注意：所有 job 以 hashFiles 守門 —— M0 建立 pnpm workspace 前（純文件期）自動略過。
+#       M0 T-0.6 完成後：到 GitHub Settings → Branches 設定 main 必須通過
+#       gates / build (crm) / build (hub) / e2e 四個 check 才可合併。
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'tooling/**'
+      - 'e2e/**'
+      - '.github/workflows/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'turbo.json'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # G1 lint / G2 typecheck / G5 i18n / G3 unit / G4 契約 / G6 seed —— 快速失敗串行
+  gates:
+    name: gates
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: G1 Lint
+        run: pnpm lint
+      - name: G2 Typecheck
+        run: pnpm typecheck
+      - name: G5 i18n completeness
+        run: pnpm i18n:check
+      - name: G3+G4+G6 Tests (unit / contract / seed invariants)
+        run: pnpm test && pnpm test:contract
+
+  # G7 build（兩 app 靜態產出）
+  build:
+    name: build (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+    strategy:
+      matrix:
+        app: [crm, hub]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: G7 Build ${{ matrix.app }}
+        run: pnpm --filter ${{ matrix.app }} generate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.app }}
+          path: apps/${{ matrix.app }}/.output/public
+          retention-days: 3
+
+  # G8 e2e + RWD（4 projects：crm/hub × desktop/mobile）＋ G9 demo-path（M6 後納入）
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    needs: build
+    if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-crm
+          path: apps/crm/.output/public
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-hub
+          path: apps/hub/.output/public
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: G8/G9 Playwright（含水平捲動與 console error 全域斷言）
+        run: pnpm e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
