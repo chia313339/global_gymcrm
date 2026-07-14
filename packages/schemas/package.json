@@ -1,0 +1,23 @@
+{
+    "name": "@gymcrm/schemas",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "zod": "^3.24.1"
+    },
+    "devDependencies": {
+        "@gymcrm/config": "workspace:*",
+        "eslint": "^9.17.0",
+        "typescript": "^5.5.4",
+        "vitest": "^2.1.8"
+    }
+}

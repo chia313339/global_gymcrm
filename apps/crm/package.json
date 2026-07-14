@@ -1,0 +1,43 @@
+{
+    "name": "crm",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "nuxt build",
+        "dev": "nuxt dev",
+        "generate": "nuxt generate",
+        "preview": "nuxt preview",
+        "postinstall": "nuxt prepare",
+        "lint": "eslint .",
+        "typecheck": "nuxt prepare && vue-tsc --noEmit"
+    },
+    "dependencies": {
+        "@gymcrm/api-client": "workspace:*",
+        "@gymcrm/i18n": "workspace:*",
+        "@gymcrm/mock-data": "workspace:*",
+        "@gymcrm/schemas": "workspace:*",
+        "@gymcrm/ui": "workspace:*",
+        "@nuxt/types": "^2.18.1",
+        "@pinia/nuxt": "^0.11.2",
+        "pinia": "^3.0.4",
+        "vue-height-collapsible": "^0.1.1",
+        "vue3-perfect-scrollbar": "^2.0.0",
+        "vue3-popper": "^1.5.0"
+    },
+    "devDependencies": {
+        "@gymcrm/config": "workspace:*",
+        "@nuxtjs/i18n": "^10.0.0",
+        "@rollup/plugin-alias": "^5.1.0",
+        "@tailwindcss/forms": "^0.5.9",
+        "@tailwindcss/typography": "^0.5.15",
+        "autoprefixer": "^10.4.20",
+        "eslint": "^9.17.0",
+        "nuxt": "^4.4.8",
+        "postcss": "^8.4.47",
+        "prettier": "^3.3.3",
+        "prettier-plugin-tailwindcss": "^0.6.6",
+        "tailwindcss": "^3.4.12",
+        "typescript": "^5.5.4",
+        "vue-tsc": "^2.0.29"
+    }
+}

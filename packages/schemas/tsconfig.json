@@ -1,0 +1,4 @@
+{
+    "extends": "@gymcrm/config/tsconfig.base.json",
+    "include": ["src/**/*", "tests/**/*"]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "@gymcrm/mock-data",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@gymcrm/schemas": "workspace:*"
+    },
+    "devDependencies": {
+        "@gymcrm/config": "workspace:*",
+        "eslint": "^9.17.0",
+        "typescript": "^5.5.4",
+        "vitest": "^2.1.8"
+    }
+}
