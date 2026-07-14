@@ -109,9 +109,9 @@
 | T-7.1 | Terraform 基礎 | P0 | todo |
 | T-7.2 | Identity Platform（CRM） | P0 | todo |
 | T-7.3 | HUB email link 正式化 | P0 | todo |
-| T-7.4 | apps/api Nitro 骨架 | P0 | todo |
+| T-7.4 | apps/api 骨架 | P0 | POC done（2026-07-14，node RPC 伺服器；正式改 Nitro）|
 | T-7.5 | Cloud SQL + Drizzle | P0 | todo |
-| T-7.6 | HttpProvider 契約雙跑 | P0 | todo |
+| T-7.6 | HttpProvider 契約雙跑 | P0 | POC done（2026-07-14，dual-run.spec mock=http 一致）|
 | T-7.7 | GCS 檔案儲存 | P0 | todo |
 | T-7.8 | Cloud Run 部署管線 | P0 | todo |
 | T-7.9 | 綠界訂閱 webhook | P0 | todo |

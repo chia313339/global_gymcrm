@@ -1,0 +1,23 @@
+{
+    "name": "api",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "tsx watch src/server.mjs",
+        "start": "tsx src/server.mjs",
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@gymcrm/api-client": "workspace:*",
+        "@gymcrm/mock-data": "workspace:*",
+        "@gymcrm/schemas": "workspace:*"
+    },
+    "devDependencies": {
+        "@gymcrm/config": "workspace:*",
+        "@types/node": "^22.10.0",
+        "eslint": "^9.17.0",
+        "tsx": "^4.19.2",
+        "typescript": "^5.5.4"
+    }
+}

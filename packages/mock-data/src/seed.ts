@@ -755,23 +755,21 @@ export function buildSeed(baseDate: Date = new Date()): Record<string, unknown[]
         }
     }
 
-    // Demo 用「已上課、待完課」的排定課：時間設在載入前 90 分鐘，presenter 可即時按「完課」→扣堂→HUB 出現待簽（docs/12 第二幕 step 8）。
+    // Demo 用「已上課、待完課」的排定課：固定在今天 06:00–07:00（營業時間 9–20 前，
+    // 保證不與 seed 其他課衝突、亦不與契約測試的 now-2h 建課衝突），
+    // 業務時間 demo 時已是過去 → presenter 可即時按「完課」→扣堂→HUB 出現待簽（docs/12 第二幕 step 8）。
     // 排定（未扣堂）故不影響 usedSessions；時間在過去所以不計入 mia 的 future 錨點。
-    {
-        const demoStart = new Date(baseDate.getTime() - 90 * 60000);
-        const demoEnd = new Date(demoStart.getTime() + 60 * 60000);
-        pushBooking({
-            id: 'bk-demo-complete',
-            branchId: BR.xinyi,
-            coachId: STAFF_IDS.alex,
-            studentIds: [MIA_ID],
-            contractId: MIA_CONTRACT_ID,
-            courseTypeId: 'ct-1on1',
-            startAt: demoStart.toISOString(),
-            endAt: demoEnd.toISOString(),
-            status: 'scheduled',
-        });
-    }
+    pushBooking({
+        id: 'bk-demo-complete',
+        branchId: BR.xinyi,
+        coachId: STAFF_IDS.alex,
+        studentIds: [MIA_ID],
+        contractId: MIA_CONTRACT_ID,
+        courseTypeId: 'ct-1on1',
+        startAt: at(0, 6),
+        endAt: at(0, 7),
+        status: 'scheduled',
+    });
 
     // 依 bookings 回填 usedSessions（G6 不變量）
     for (const c of contracts) {

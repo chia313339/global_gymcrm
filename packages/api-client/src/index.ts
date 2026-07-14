@@ -3,9 +3,9 @@
  * 頁面只認識這裡的 provider 介面；mock/http 切換不動頁面程式碼。
  * 契約：docs/03-api-contract.md
  */
-import { ApiError } from '@gymcrm/schemas';
 import type { Actor } from './mock/engine';
 import { createMockProvider, type ApiProvider } from './mock/provider';
+import { createHttpProvider } from './http';
 
 export const API_MODES = ['mock', 'http'] as const;
 export type ApiMode = (typeof API_MODES)[number];
@@ -29,22 +29,8 @@ export function createApiClient(config: ApiClientConfig): ApiProvider {
             buildSeed: config.buildSeed,
         });
     }
-    // HttpProvider：M7（T-7.6）實作；契約測試將對兩個 provider 跑同一套
-    return new Proxy({} as ApiProvider, {
-        get(_t, prop) {
-            if (prop === 'mode') return 'http';
-            return new Proxy(
-                {},
-                {
-                    get(_t2, method) {
-                        return () => {
-                            throw new ApiError('NOT_IMPLEMENTED', `http provider ${String(prop)}.${String(method)}（M7 T-7.6）`);
-                        };
-                    },
-                },
-            );
-        },
-    });
+    // HttpProvider：透過 RPC 呼叫伺服器（apps/api），介面與 mock 完全相同（ADR-002）
+    return createHttpProvider({ baseUrl: config.baseUrl ?? '', getActor: config.getActor });
 }
 
 export type { ApiProvider };
@@ -59,6 +45,10 @@ export type { StaffWithRoles, AssignmentInput } from './mock/services/staff';
 export type { CsvImportReport, CsvRowError } from './mock/services/admin';
 export type { TrainingListItem } from './mock/services/training';
 export type { SignatureView } from './mock/services/signatures';
+
+// RPC / HTTP 傳輸（apps/api 與 HttpProvider 共用；ADR-002 可延續性）
+export { createRpcHandler, dispatch, type RpcRequest, type RpcResponse } from './rpc';
+export { createHttpProvider } from './http';
 
 /** service 尚未實作時丟出 */
 export class NotImplementedError extends Error {

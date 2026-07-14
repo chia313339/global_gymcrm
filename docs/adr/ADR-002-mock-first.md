@@ -16,6 +16,15 @@
 - 業務規則 demo 期在前端「演」一次、M7 在後端再寫一次 —— 用共用 zod schema＋契約測試把重寫成本與漂移風險降到最低。
 - SEO 不需要（皆登入後系統），SPA 無代價。
 
+## 可運行證明（POC，2026-07-14）
+已把「可延續」從承諾變成可執行的證據：
+- `createServices(engine)`（packages/api-client）是**唯一一份** engine 驅動的業務邏輯，同時給瀏覽器內 MockProvider 與伺服器端用。
+- `apps/api`（`pnpm --filter api start`）是可運行的 RPC 伺服器（node http，ephemeral 記憶體），暴露 `POST /rpc`；`HttpProvider` 以相同介面呼叫它。
+- **雙 provider 契約測試**（`tests/contract/dual-run.spec.ts`）對 MockProvider 與真實 HTTP 伺服器跑**同一段核心閉環**（建學生→合約→排課→完課扣堂→簽名→收款），斷言兩者結果**完全一致**，且 ApiError（FORBIDDEN/UNAUTHORIZED…）原樣透傳。
+- 頁面只呼叫 `useApi()` 介面：切 `NUXT_PUBLIC_API_MODE=mock|http` 即換 provider，**零頁面改動**。
+
+M7 正式版把 RPC 換成 docs/03 的資源型 REST（zod→OpenAPI）、engine 換成 Cloud SQL（ADR-003），但 `createServices` 的業務邏輯不變 —— 這正是本 POC 所保證的。
+
 ## 否決的替代方案
 - Nuxt server routes 當 mock API：靜態部署後不存在 server，違背「純靜態可分享」。
 - 直接先寫真後端：demo 時程風險大，且投資人看不出差異。
