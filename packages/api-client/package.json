@@ -9,14 +9,15 @@
     "scripts": {
         "lint": "eslint .",
         "typecheck": "tsc --noEmit",
-        "test": "vitest run --exclude tests/contract/**",
-        "test:contract": "vitest run --passWithNoTests tests/contract"
+        "test": "vitest run tests/*.spec.ts",
+        "test:contract": "vitest run tests/contract"
     },
     "dependencies": {
         "@gymcrm/schemas": "workspace:*"
     },
     "devDependencies": {
         "@gymcrm/config": "workspace:*",
+        "@gymcrm/mock-data": "workspace:*",
         "eslint": "^9.17.0",
         "typescript": "^5.5.4",
         "vitest": "^2.1.8"

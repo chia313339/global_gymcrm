@@ -38,7 +38,7 @@ RoleAssignment 決定範圍：`scope: 'org'`（全企業）或 `scope: 'branch' 
 | scope | org | branch | branch(own) | branch |
 | booking | ✅ 全部 | ✅ 全部 | view(own)+complete(own) | view+manage |
 | students | ✅ 全部 | ✅ 全部 | view(own) | view+manage |
-| contracts | ✅ 全部 | view+manage | view(own) | view |
+| contracts | ✅ 全部 | view+manage | view(own) | view+manage（成交） |
 | training | ✅ | view | ✅ manage(own) | view |
 | branches | ✅ | view | – | – |
 | staff | ✅ | view | – | – |
