@@ -102,6 +102,8 @@
 | T-6.6 | Firebase Hosting 部署 | P1 | todo |
 | T-6.7 | Demo 主線 e2e（G9） | P0 | done（2026-07-14，合約 Wizard 走通；契約測試補完閉環）|
 | T-6.8 | 效能與打包優化 | P1 | done（2026-07-14，初始 chunk 2.0M→0.5M，圖表/行事曆惰性載入）|
+| T-6.9 | 無障礙掃描（axe） | P1 | done（2026-07-14，登入+儀表板阻擋 serious/critical，隨 e2e 進 CI；移除 vristo ThemeCustomizer；color-contrast 待 mode-aware palette）|
+| T-6.10 | 離線 demo live 驗收 | P0 | done（2026-07-14，demo:serve 單一 origin 實測兩平台；HUB 簽名→CRM 讀同一 DB 舉證閉環；修 timezone 日界 bug bk-demo 07:00 漏顯）|
 
 ## M7 後端接軌（9）——demo 後啟動
 | ID | 任務 | P | 狀態 |
