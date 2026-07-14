@@ -9,8 +9,8 @@ pnpm workspaces + Turborepo，Node 22 LTS，全 TypeScript。
 ```
 global_gymcrm/
 ├── apps/
-│   ├── crm/                  # 企業端（Nuxt 3 SPA，源自 vristo-nuxt-starter）
-│   ├── hub/                  # 學生端（Nuxt 3 SPA，行動優先 shell）
+│   ├── crm/                  # 企業端（Nuxt 4 SPA，源自 vristo-nuxt-starter）
+│   ├── hub/                  # 學生端（Nuxt 4 SPA，行動優先 shell）
 │   └── api/                  # 【M7】Nitro API server → Cloud Run
 ├── packages/
 │   ├── schemas/              # @gymcrm/schemas — zod schema + TS 型別（唯一真相來源）
@@ -39,7 +39,7 @@ global_gymcrm/
 
 ## 2. 前端架構（demo 期即定案）
 
-- **Nuxt 3.13+，`ssr: false`，`nuxt generate` 產出純靜態 SPA** → Firebase Hosting 直接服務，無 server 依賴，demo 可離線。
+- **Nuxt 4（^4.4.8，[ADR-007](adr/ADR-007-nuxt4.md)），`ssr: false`，`nuxt generate` 產出純靜態 SPA** → Firebase Hosting 直接服務，無 server 依賴，demo 可離線。
 - 狀態管理 Pinia；驗證 Vuelidate（Vristo 內建慣例）+ zod（schema 層）。
 - CRM 沿用 Vristo `default.vue`（sidebar）與 `auth-layout.vue`；HUB 自建 `mobile.vue` layout（底部 Tab、`max-w-md` 置中於桌面）。
 - 主要移植元件（自 `vristo-nuxt-main`）：FullCalendar（預約）、`@bhplugin/vue3-datatable`（列表）、ApexCharts（儀表板／績效）、form wizard（合約建立）、file-upload-with-preview（文件）、sweetalert2（確認）、flatpickr（日期）、headlessui（modal/menu）。

@@ -2,7 +2,7 @@
 
 企業專用健身房管理系統：**CRM**（分店/學生/合約/排課/財務/績效，2B）＋ **HUB**（學生課表/訓練紀錄/**手寫簽到舉證**，2C 手機優先）。8 語系、可自訂欄位與權限的多租戶 SaaS。
 
-**現況**：開發 spec 完成 ✅（2026-07-14）→ 下一步執行 `tasks/M0-bootstrap.md`。目標：可延續接後端的投資人 demo。
+**現況**：spec ✅ → M0 骨架 ✅（2026-07-14，`pnpm verify` 與 e2e 全綠）→ 下一步：M1 地基。目標：可延續接後端的投資人 demo。
 
 ## 快速導覽
 
@@ -18,7 +18,7 @@
 
 ## 技術棧
 
-Nuxt 3 + Vue 3 + TypeScript + Tailwind（[Vristo 模板](vristo-nuxt-main/)為 UI 基底）｜pnpm + Turborepo monorepo｜zod schema 單一真相｜demo 期：瀏覽器內 MockProvider（IndexedDB）｜未來：GCP（Firebase Hosting / Cloud Run / Cloud SQL / Identity Platform / GCS）+ Terraform。
+Nuxt 4 + Vue 3 + TypeScript + Tailwind（[Vristo 模板](vristo-nuxt-main/)為 UI 基底）｜pnpm + Turborepo monorepo｜zod schema 單一真相｜demo 期：瀏覽器內 MockProvider（IndexedDB）｜未來：GCP（Firebase Hosting / Cloud Run / Cloud SQL / Identity Platform / GCS）+ Terraform。
 
 ## 用 Claude Code 開發
 

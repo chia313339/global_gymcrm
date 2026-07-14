@@ -1,18 +1,18 @@
 # 任務看板（唯一狀態來源）
 
 > 狀態值：`todo` / `in_progress` / `in_review` / `done` / `blocked(原因)`。更新時附日期。
-> 目前階段：**spec 完成，等待 M0 開工**（2026-07-14）
+> 目前階段：**M0 完成（T-0.6 因無 GitHub remote 部分擱置），下一步 M1**（2026-07-14）
 
 ## M0 骨架（7）
 | ID | 任務 | P | 狀態 |
 |---|---|---|---|
-| T-0.1 | Monorepo 骨架 | P0 | todo |
-| T-0.2 | apps/crm 初始化 | P0 | todo |
-| T-0.3 | apps/hub 初始化 | P0 | todo |
-| T-0.4 | packages 六件骨架 | P0 | todo |
-| T-0.5 | Lint/Test 工具鏈與 pnpm verify | P0 | todo |
-| T-0.6 | CI 全綠與 branch protection | P0 | todo |
-| T-0.7 | Playwright 骨架（RWD 斷言） | P0 | todo |
+| T-0.1 | Monorepo 骨架 | P0 | done（2026-07-14） |
+| T-0.2 | apps/crm 初始化 | P0 | done（2026-07-14，Nuxt 4 見 ADR-007） |
+| T-0.3 | apps/hub 初始化 | P0 | done（2026-07-14） |
+| T-0.4 | packages 六件骨架 | P0 | done（2026-07-14） |
+| T-0.5 | Lint/Test 工具鏈與 pnpm verify | P0 | done（2026-07-14，no-direct-fetch 反向驗證✓） |
+| T-0.6 | CI 全綠與 branch protection | P0 | blocked(無 GitHub remote；CI 檔與本地 gate 全綠，建 remote 後補 PR 驗證與 branch protection) |
+| T-0.7 | Playwright 骨架（RWD 斷言） | P0 | done（2026-07-14，水平捲動斷言反向驗證✓） |
 
 ## M1 地基（10）
 | ID | 任務 | P | 狀態 |
