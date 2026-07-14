@@ -94,9 +94,9 @@
 ## M6 Demo 打磨（8）
 | ID | 任務 | P | 狀態 |
 |---|---|---|---|
-| T-6.1 | Seed v2 劇本強化 | P0 | todo |
-| T-6.2 | 空/錯誤態補齊 | P0 | todo |
-| T-6.3 | RWD 全站掃描 | P0 | todo |
+| T-6.1 | Seed v2 劇本強化 | P0 | done（2026-07-14，SEED_VERSION 2＋預置待完課課）|
+| T-6.2 | 空/錯誤態補齊 | P0 | done（2026-07-14，三態齊＋error injection 實測）|
+| T-6.3 | RWD 全站掃描 | P0 | done（2026-07-14，全路由巡檢 e2e 雙 viewport）|
 | T-6.4 | 8 語系全量翻譯覆核 | P0 | todo |
 | T-6.5 | Demo 模式輔助 | P0 | done（2026-07-14，浮動面板切帳號/延遲/錯誤/重置）|
 | T-6.6 | Firebase Hosting 部署 | P1 | todo |
