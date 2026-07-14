@@ -110,6 +110,58 @@ describe('契約測試：mock 與 http 雙 provider 同結果（可延續性證�
         expect(mockResult.paidStatus).toBe('paid');
     });
 
+    // HUB 學生端閉環（含 view-as 唯讀）對兩 provider 一致
+    async function runHubFlow(api: ApiProvider, setActor: (a: Actor | null) => void) {
+        // mia 本人：首頁待簽、剩餘堂數
+        const mia = await api.auth.otpVerify('mia@student.demo', '123456');
+        setActor({ type: 'student', id: mia.studentId });
+        const dash = await api.hub.dashboard();
+
+        // mom view-as mia：唯讀、可讀合約、不可讀健康、寫入被擋
+        const mom = await api.auth.otpVerify('mom@family.demo', '123456');
+        setActor({ type: 'student', id: mom.studentId, viewAsStudentId: mia.studentId });
+        const viewDash = await api.hub.dashboard();
+        const contracts = await api.hub.myContracts();
+        let healthForbidden = false;
+        try {
+            await api.hub.profile();
+        } catch (e) {
+            healthForbidden = (e as { code?: string }).code === 'FORBIDDEN';
+        }
+        let writeForbidden = false;
+        try {
+            await api.hub.updateProfile({ phone: '0900000000' });
+        } catch (e) {
+            writeForbidden = (e as { code?: string }).code === 'FORBIDDEN';
+        }
+        return {
+            miaUnsigned: dash.unsigned.length,
+            miaReadonly: dash.readonly,
+            viewReadonly: viewDash.readonly,
+            viewName: viewDash.studentName,
+            contractsVisible: contracts.length > 0,
+            healthForbidden,
+            writeForbidden,
+        };
+    }
+
+    it('HUB 學生閉環＋view-as：mock 與 http 一致', async () => {
+        let mockActor: Actor | null = null;
+        const mock = createApiClient({ mode: 'mock', ephemeral: true, seedVersion: SEED_VERSION, buildSeed: () => buildSeed(new Date()), getActor: () => mockActor });
+        const mockResult = await runHubFlow(mock, (a) => (mockActor = a));
+
+        let httpActor: Actor | null = null;
+        const httpApi = createHttpProvider({ baseUrl: srv.baseUrl, getActor: () => httpActor });
+        const httpResult = await runHubFlow(httpApi, (a) => (httpActor = a));
+
+        expect(httpResult).toEqual(mockResult);
+        expect(mockResult.miaReadonly).toBe(false);
+        expect(mockResult.viewReadonly).toBe(true); // view-as 唯讀
+        expect(mockResult.viewName).toBe('林小美');
+        expect(mockResult.healthForbidden).toBe(true); // mom 無 health scope
+        expect(mockResult.writeForbidden).toBe(true); // 唯讀不可寫
+    });
+
     it('HttpProvider 正確透傳 ApiError（權限/業務碼）', async () => {
         let actor: Actor | null = null;
         const httpApi = createHttpProvider({ baseUrl: srv.baseUrl, getActor: () => actor });
