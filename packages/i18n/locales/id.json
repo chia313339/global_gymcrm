@@ -391,6 +391,19 @@
     "on": "Nyala",
     "off": "Mati"
   },
+  "a11y": {
+    "toggleSidebar": "Alihkan bilah sisi",
+    "toggleTheme": "Ganti tema",
+    "selectLanguage": "Pilih bahasa",
+    "notifications": "Notifikasi",
+    "account": "Menu akun",
+    "filterBranch": "Filter cabang",
+    "filterStatus": "Filter status",
+    "demoPanel": "Buka panel demo",
+    "prevPage": "Halaman sebelumnya",
+    "nextPage": "Halaman berikutnya",
+    "scrollTop": "Gulir ke atas"
+  },
   "errors": {
     "UNAUTHORIZED": "Silakan masuk lagi",
     "FORBIDDEN": "Anda tidak punya izin",

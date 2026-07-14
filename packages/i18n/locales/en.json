@@ -391,6 +391,19 @@
     "on": "On",
     "off": "Off"
   },
+  "a11y": {
+    "toggleSidebar": "Toggle sidebar",
+    "toggleTheme": "Toggle theme",
+    "selectLanguage": "Select language",
+    "notifications": "Notifications",
+    "account": "Account menu",
+    "filterBranch": "Filter by branch",
+    "filterStatus": "Filter by status",
+    "demoPanel": "Open demo panel",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "scrollTop": "Scroll to top"
+  },
   "errors": {
     "UNAUTHORIZED": "Please sign in again",
     "FORBIDDEN": "You do not have permission",

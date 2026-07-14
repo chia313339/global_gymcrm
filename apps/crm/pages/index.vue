@@ -2,7 +2,7 @@
     <div>
         <g-page-header :title="greeting" :subtitle="todayLabel">
             <template #actions>
-                <select v-if="branches.length > 1" v-model="branchId" class="form-select w-auto text-sm" @change="load">
+                <select v-if="branches.length > 1" v-model="branchId" class="form-select w-auto text-sm" :aria-label="$t('a11y.filterBranch')" @change="load">
                     <option value="">{{ $t('common.all') }}</option>
                     <option v-for="b in branches" :key="b.id" :value="b.id">{{ b.name }}</option>
                 </select>

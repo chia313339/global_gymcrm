@@ -391,6 +391,19 @@
     "on": "Bật",
     "off": "Tắt"
   },
+  "a11y": {
+    "toggleSidebar": "Bật/tắt thanh bên",
+    "toggleTheme": "Đổi giao diện",
+    "selectLanguage": "Chọn ngôn ngữ",
+    "notifications": "Thông báo",
+    "account": "Menu tài khoản",
+    "filterBranch": "Lọc theo chi nhánh",
+    "filterStatus": "Lọc theo trạng thái",
+    "demoPanel": "Mở bảng demo",
+    "prevPage": "Trang trước",
+    "nextPage": "Trang sau",
+    "scrollTop": "Lên đầu trang"
+  },
   "errors": {
     "UNAUTHORIZED": "Vui lòng đăng nhập lại",
     "FORBIDDEN": "Bạn không có quyền",

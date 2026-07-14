@@ -32,6 +32,7 @@
                     <button
                         type="button"
                         class="btn btn-outline-primary animate-pulse rounded-full bg-[#fafafa] p-2 dark:bg-[#060818] dark:hover:bg-primary"
+                        :aria-label="$t('a11y.scrollTop')"
                         @click="goToTop"
                     >
                         <svg width="24" height="24" class="h-4 w-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -51,9 +52,7 @@
                 </template>
             </div>
 
-            <!-- BEGIN APP SETTING LAUNCHER -->
-            <theme-customizer />
-            <!-- END APP SETTING LAUNCHER -->
+<!-- 移除 vristo ThemeCustomizer（主題/版型/RTL 開發面板）——非 GymCRM 功能，且其 icon-only 觸發連結違反 a11y -->
 
             <div class="main-container min-h-screen text-black dark:text-white-dark" :class="[store.navbar]">
                 <!--  BEGIN SIDEBAR  -->

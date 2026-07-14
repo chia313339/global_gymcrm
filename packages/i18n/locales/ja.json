@@ -391,6 +391,19 @@
     "on": "オン",
     "off": "オフ"
   },
+  "a11y": {
+    "toggleSidebar": "サイドバー切替",
+    "toggleTheme": "テーマ切替",
+    "selectLanguage": "言語を選択",
+    "notifications": "通知",
+    "account": "アカウントメニュー",
+    "filterBranch": "店舗で絞り込み",
+    "filterStatus": "状態で絞り込み",
+    "demoPanel": "デモパネルを開く",
+    "prevPage": "前のページ",
+    "nextPage": "次のページ",
+    "scrollTop": "トップへ戻る"
+  },
   "errors": {
     "UNAUTHORIZED": "再度ログインしてください",
     "FORBIDDEN": "権限がありません",

@@ -391,6 +391,19 @@
     "on": "เปิด",
     "off": "ปิด"
   },
+  "a11y": {
+    "toggleSidebar": "สลับแถบข้าง",
+    "toggleTheme": "สลับธีม",
+    "selectLanguage": "เลือกภาษา",
+    "notifications": "การแจ้งเตือน",
+    "account": "เมนูบัญชี",
+    "filterBranch": "กรองตามสาขา",
+    "filterStatus": "กรองตามสถานะ",
+    "demoPanel": "เปิดแผงเดโม",
+    "prevPage": "หน้าก่อน",
+    "nextPage": "หน้าถัดไป",
+    "scrollTop": "เลื่อนขึ้นบนสุด"
+  },
   "errors": {
     "UNAUTHORIZED": "กรุณาเข้าสู่ระบบอีกครั้ง",
     "FORBIDDEN": "คุณไม่มีสิทธิ์",

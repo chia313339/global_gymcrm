@@ -12,13 +12,14 @@
                         type="button"
                         class="collapse-icon flex flex-none rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary ltr:ml-2 rtl:mr-2 dark:bg-dark/40 dark:text-[#d0d2d6] dark:hover:bg-dark/60 lg:hidden"
                         @click="store.toggleSidebar()"
+                        :aria-label="$t('a11y.toggleSidebar')"
                     >
                         <icon-menu class="h-5 w-5" />
                     </button>
                 </div>
 
                 <div class="hidden sm:block">
-                    <button type="button" class="collapse-icon flex flex-none rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:text-[#d0d2d6] dark:hover:bg-dark/60" @click="store.toggleSidebar()">
+                    <button type="button" class="collapse-icon flex flex-none rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:text-[#d0d2d6] dark:hover:bg-dark/60" :aria-label="$t('a11y.toggleSidebar')" @click="store.toggleSidebar()">
                         <icon-menu class="h-5 w-5" />
                     </button>
                 </div>
@@ -26,13 +27,13 @@
                 <div class="flex items-center space-x-1.5 ltr:ml-auto rtl:mr-auto rtl:space-x-reverse dark:text-[#d0d2d6] sm:flex-1 sm:justify-end">
                     <!-- 主題切換 -->
                     <div>
-                        <button v-if="store.theme === 'light'" type="button" class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60" @click="store.toggleTheme('dark')">
+                        <button v-if="store.theme === 'light'" type="button" class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60" @click="store.toggleTheme('dark')" :aria-label="$t('a11y.toggleTheme')">
                             <icon-sun />
                         </button>
-                        <button v-if="store.theme === 'dark'" type="button" class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60" @click="store.toggleTheme('system')">
+                        <button v-if="store.theme === 'dark'" type="button" class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60" @click="store.toggleTheme('system')" :aria-label="$t('a11y.toggleTheme')">
                             <icon-moon />
                         </button>
-                        <button v-if="store.theme === 'system'" type="button" class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60" @click="store.toggleTheme('light')">
+                        <button v-if="store.theme === 'system'" type="button" class="flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60" @click="store.toggleTheme('light')" :aria-label="$t('a11y.toggleTheme')">
                             <icon-laptop />
                         </button>
                     </div>
@@ -41,7 +42,7 @@
                     <div class="dropdown shrink-0">
                         <client-only>
                             <Popper :placement="store.rtlClass === 'rtl' ? 'bottom-start' : 'bottom-end'" offsetDistance="8">
-                                <button type="button" class="flex items-center gap-1 rounded-full bg-white-light/40 px-3 py-2 text-xs font-semibold hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60">
+                                <button type="button" class="flex items-center gap-1 rounded-full bg-white-light/40 px-3 py-2 text-xs font-semibold hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60" :aria-label="$t('a11y.selectLanguage')">
                                     🌐 <span class="uppercase">{{ store.locale }}</span>
                                 </button>
                                 <template #content="{ close }">
@@ -61,7 +62,7 @@
                     <div class="dropdown shrink-0">
                         <client-only>
                             <Popper :placement="store.rtlClass === 'rtl' ? 'bottom-start' : 'bottom-end'" offsetDistance="8">
-                                <button type="button" class="relative flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60">
+                                <button type="button" class="relative flex items-center rounded-full bg-white-light/40 p-2 hover:bg-white-light/90 hover:text-primary dark:bg-dark/40 dark:hover:bg-dark/60" :aria-label="$t('a11y.notifications')">
                                     <icon-bell-bing />
                                     <span v-if="unread > 0" class="absolute top-0 flex h-2 w-2 ltr:right-0 rtl:left-0"><span class="absolute h-full w-full animate-ping rounded-full bg-danger/50" /><span class="relative inline-flex h-2 w-2 rounded-full bg-danger" /></span>
                                 </button>
@@ -87,7 +88,7 @@
                     <div class="dropdown flex shrink-0">
                         <client-only>
                             <Popper :placement="store.rtlClass === 'rtl' ? 'bottom-start' : 'bottom-end'" offsetDistance="8">
-                                <button type="button" class="group relative">
+                                <button type="button" class="group relative" :aria-label="$t('a11y.account')">
                                     <span class="grid h-9 w-9 place-content-center rounded-full bg-primary text-sm font-bold text-white">{{ initials }}</span>
                                 </button>
                                 <template #content="{ close }">

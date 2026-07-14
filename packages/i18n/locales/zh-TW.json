@@ -391,6 +391,19 @@
     "on": "開",
     "off": "關"
   },
+  "a11y": {
+    "toggleSidebar": "切換側邊選單",
+    "toggleTheme": "切換主題",
+    "selectLanguage": "選擇語言",
+    "notifications": "通知",
+    "account": "帳號選單",
+    "filterBranch": "依分店篩選",
+    "filterStatus": "依狀態篩選",
+    "demoPanel": "開啟 Demo 控制台",
+    "prevPage": "上一頁",
+    "nextPage": "下一頁",
+    "scrollTop": "回到頂端"
+  },
   "errors": {
     "UNAUTHORIZED": "請重新登入",
     "FORBIDDEN": "你沒有權限執行此操作",

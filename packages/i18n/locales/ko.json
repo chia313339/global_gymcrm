@@ -391,6 +391,19 @@
     "on": "켜짐",
     "off": "꺼짐"
   },
+  "a11y": {
+    "toggleSidebar": "사이드바 전환",
+    "toggleTheme": "테마 전환",
+    "selectLanguage": "언어 선택",
+    "notifications": "알림",
+    "account": "계정 메뉴",
+    "filterBranch": "지점 필터",
+    "filterStatus": "상태 필터",
+    "demoPanel": "데모 패널 열기",
+    "prevPage": "이전 페이지",
+    "nextPage": "다음 페이지",
+    "scrollTop": "맨 위로"
+  },
   "errors": {
     "UNAUTHORIZED": "다시 로그인하세요",
     "FORBIDDEN": "권한이 없습니다",

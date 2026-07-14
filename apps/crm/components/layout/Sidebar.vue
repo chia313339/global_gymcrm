@@ -11,6 +11,7 @@
                         href="javascript:;"
                         class="collapse-icon flex h-8 w-8 items-center rounded-full transition duration-300 hover:bg-gray-500/10 hover:text-primary dark:text-white-light dark:hover:bg-dark-light/10"
                         @click="store.toggleSidebar()"
+                        :aria-label="$t('a11y.toggleSidebar')"
                     >
                         <icon-carets-down class="m-auto rotate-90" />
                     </a>

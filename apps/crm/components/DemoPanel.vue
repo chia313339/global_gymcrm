@@ -5,7 +5,7 @@
             v-if="!open"
             type="button"
             class="grid h-11 w-11 place-content-center rounded-full bg-black/80 text-lg text-white shadow-lg hover:bg-black"
-            :title="$t('demo.panel')"
+            :title="$t('demo.panel')" :aria-label="$t('a11y.demoPanel')"
             @click="open = true"
         >
             🎬

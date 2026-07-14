@@ -391,6 +391,19 @@
     "on": "开",
     "off": "关"
   },
+  "a11y": {
+    "toggleSidebar": "切换侧边菜单",
+    "toggleTheme": "切换主题",
+    "selectLanguage": "选择语言",
+    "notifications": "通知",
+    "account": "账号菜单",
+    "filterBranch": "按门店筛选",
+    "filterStatus": "按状态筛选",
+    "demoPanel": "打开 Demo 控制台",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "scrollTop": "回到顶部"
+  },
   "errors": {
     "UNAUTHORIZED": "请重新登录",
     "FORBIDDEN": "你没有权限执行此操作",
