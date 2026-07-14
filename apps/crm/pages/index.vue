@@ -44,7 +44,7 @@
                 <div class="space-y-5 lg:col-span-2">
                     <div v-if="data.revenueTrend.length" class="panel">
                         <h2 class="mb-3 text-base font-semibold">{{ $t('dashboard.revenueTrend') }}</h2>
-                        <client-only><apexchart type="area" height="260" :options="trendOptions" :series="trendSeries" /></client-only>
+                        <client-only><g-chart type="area" height="260" :options="trendOptions" :series="trendSeries" /></client-only>
                     </div>
 
                     <div class="panel">

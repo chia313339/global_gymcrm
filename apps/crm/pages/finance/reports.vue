@@ -9,7 +9,7 @@
 
         <div class="panel mb-5">
             <h2 class="mb-3 text-base font-semibold">{{ $t('finance.monthlyReport') }}</h2>
-            <client-only><apexchart type="bar" height="300" :options="chartOptions" :series="series" /></client-only>
+            <client-only><g-chart type="bar" height="300" :options="chartOptions" :series="series" /></client-only>
         </div>
 
         <div class="panel overflow-x-auto">

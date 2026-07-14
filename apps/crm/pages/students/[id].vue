@@ -42,7 +42,7 @@
                     <h3 class="font-semibold">{{ $t('students.tabHealth') }}</h3>
                     <button v-if="can('students.manage')" type="button" class="btn btn-sm btn-outline-primary" @click="showMeasure = true">{{ $t('students.addMeasurement') }}</button>
                 </div>
-                <client-only v-if="records.length"><apexchart type="line" height="220" :options="chartOptions" :series="chartSeries" /></client-only>
+                <client-only v-if="records.length"><g-chart type="line" height="220" :options="chartOptions" :series="chartSeries" /></client-only>
                 <g-empty-state v-else emoji="📊" :title="$t('common.noData')" />
             </div>
         </div>

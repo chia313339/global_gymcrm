@@ -32,7 +32,7 @@ import { SYSTEM_EXERCISES, exerciseNameI18n } from './exercises';
 import { STUDENT_NAMES, STUDENT_TAGS } from './names';
 import { Rng } from './prng';
 
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 export const ORG_ID = 'org-powerfit';
 export const DEMO_PASSWORD = 'demo1234';
 export const DEMO_OTP = '123456';
@@ -755,19 +755,19 @@ export function buildSeed(baseDate: Date = new Date()): Record<string, unknown[]
         }
     }
 
-    // Demo 用「已上課、待完課」的排定課：固定在今天 06:00–07:00（營業時間 9–20 前，
-    // 保證不與 seed 其他課衝突、亦不與契約測試的 now-2h 建課衝突），
-    // 業務時間 demo 時已是過去 → presenter 可即時按「完課」→扣堂→HUB 出現待簽（docs/12 第二幕 step 8）。
+    // Demo 用「已上課、待完課」的排定課：今天 07:00–08:00（行事曆可見範圍 07:00 起、
+    // 在 seed 其他課時段 9–20 之外，教練用 fiona（契約測試不使用）→ 保證零衝突），
+    // 業務時間 demo 時已是過去 → presenter 可在行事曆點該課按「完課」→扣堂→HUB 出現待簽（docs/12 第二幕 step 8）。
     // 排定（未扣堂）故不影響 usedSessions；時間在過去所以不計入 mia 的 future 錨點。
     pushBooking({
         id: 'bk-demo-complete',
         branchId: BR.xinyi,
-        coachId: STAFF_IDS.alex,
+        coachId: STAFF_IDS.fiona,
         studentIds: [MIA_ID],
         contractId: MIA_CONTRACT_ID,
         courseTypeId: 'ct-1on1',
-        startAt: at(0, 6),
-        endAt: at(0, 7),
+        startAt: at(0, 7),
+        endAt: at(0, 8),
         status: 'scheduled',
     });
 
