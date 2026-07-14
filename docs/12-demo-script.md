@@ -47,6 +47,21 @@
 
 > 「今天看到的是 dev 環境示範資料，但**不是拋棄式原型**：所有頁面走同一層 API 抽象，後端（GCP Cloud Run + Identity Platform，Terraform 管理）接上時前端零改動，契約測試保證行為一致。demo 隔天就能開始接真實客戶。」
 
+## ⚠️ 跨平台資料一致性（demo 前務必理解）
+
+CRM 與 HUB 是**兩個獨立 origin** 的靜態 SPA，各自的 mock 資料存在**各自的 IndexedDB**（瀏覽器 origin 隔離）。兩者由**同一份決定論 seed**（相同 PRNG）初始化，所以起始資料完全一致（mia 在兩邊都有 2 筆待簽到）。
+
+含意：
+- **同一平台內**的操作即時連動（CRM 完課→CRM 儀表板／應收即時更新；HUB 簽名→HUB 首頁待簽即時消失）。✅ 完全可 live demo。
+- **跨平台 live 傳播**（HUB 簽名的那一張，立刻出現在 CRM）在預設雙 origin 佈署下**不會即時同步**——因為兩邊 IndexedDB 不共用。
+
+三種 demo 策略（擇一）：
+1. **推薦・雙側敘事**：分別展示兩側，皆從相同 seed 出發。「學生手機上簽這張名（HUB）」→「場館這邊，每一堂課的簽名都存證在這（CRM 簽到紀錄頁，seed 已有 10 張）」。投資人看到的是完整能力，資料一致由 seed 保證。
+2. **同源 live 閉環**（要真的 HUB→CRM 即時）：用單一 origin 同時服務兩 app（`pnpm demo:serve`，見下），此時共用 IndexedDB，簽名即時跨頁可見。
+3. M7 接上真實後端後，跨平台即時同步為預設行為（共用 Cloud SQL），此 demo 期約束自然消失。
+
+> 資料層閉環的正確性已由契約測試（`packages/api-client/tests/contract/core-flow.spec.ts`）證明：mia 簽名 → SignatureRecord 建立 → CRM 三處查得同一影像。live 傳播與否只是 origin/儲存佈署問題，非邏輯問題。
+
 ## 備援與 Q&A 預案
 
 - 網路/資料異常 → 管理後台「重置示範資料」30 秒復原；整包本機可跑（純靜態+mock）。
