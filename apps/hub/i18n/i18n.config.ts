@@ -1,3 +1,7 @@
+import { messages } from '@gymcrm/i18n';
+
 export default defineI18nConfig(() => ({
-    fallbackLocale: 'en',
+    legacy: false,
+    fallbackLocale: 'zh-TW',
+    messages,
 }));

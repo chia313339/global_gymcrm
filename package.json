@@ -14,6 +14,7 @@
         "typecheck": "turbo run typecheck",
         "test": "turbo run test",
         "test:contract": "turbo run test:contract",
+        "i18n:gen": "node tooling/scripts/gen-i18n.mjs",
         "i18n:check": "node tooling/scripts/check-i18n.mjs",
         "e2e": "playwright test --config e2e/playwright.config.ts",
         "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:contract && pnpm i18n:check && pnpm build",
