@@ -22,13 +22,18 @@ Nuxt 4 + Vue 3 + TypeScript + Tailwind（[Vristo 模板](vristo-nuxt-main/)為 U
 
 ## 執行 demo
 
+前置需求：Node ≥ 20（建議照 `.nvmrc` 用 22）、pnpm 9（首次 `corepack enable` 讓它自動裝好 9.15.9）。
+
 ```bash
+# 0. 全新 clone 必先安裝相依（否則會出現 "nuxt: command not found" / node_modules missing）
+pnpm install
+
 # 一般：兩個獨立 app（mock 資料，離線）
 pnpm dev:crm        # http://localhost:3000   一鍵登入四角色
 pnpm dev:hub        # http://localhost:3001   mia@student.demo / OTP 123456
 
 # 單一 origin（跨平台 live 閉環：HUB 簽名 → CRM 即時看到）
-pnpm demo:serve     # CRM localhost:8080/  ·  HUB localhost:8080/hub/
+pnpm demo:serve     # 首次會 build CRM+HUB（約 1–3 分鐘）→ CRM localhost:8080/ · HUB localhost:8080/hub/
 ```
 
 ## 進階：同一份前端，對「真實 HTTP 後端」執行（可延續性證明）
