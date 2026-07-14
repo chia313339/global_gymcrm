@@ -60,6 +60,28 @@ describe('契約測試：業務規則', () => {
         expect((await t.api.contracts.get(contract.id)).usedSessions).toBe(1); // noShowDeduct=true
     });
 
+    it('行事曆日界：清晨時段預約在當地日仍可查得（UTC+ 時區邊界回歸）', async () => {
+        // 迴歸：startAt 存為 UTC ISO，UTC+8 下清晨（如 07:00）其 UTC 字串落在前一日，
+        // 舊字串比較會漏掉這些預約。calendar 應以當地日界比對時間戳。
+        const t = createTestClient();
+        await t.loginStaff(EMAILS.manager);
+        const ct = (await t.api.contracts.courseTypes()).find((c) => c.name === '體驗課')!;
+        const day = new Date();
+        day.setDate(day.getDate() + 50); // 遠未來避開 seed
+        day.setHours(7, 0, 0, 0); // 當地清晨 07:00
+        const dayStr = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+        const [b] = await t.api.bookings.create({
+            branchId: BR.xinyi,
+            coachId: 'st-coach-bella',
+            studentIds: ['stu-03'],
+            courseTypeId: ct.id,
+            startAt: day.toISOString(),
+            endAt: new Date(day.getTime() + 3600000).toISOString(),
+        });
+        const rows = await t.api.bookings.calendar({ from: dayStr, to: dayStr, branchId: BR.xinyi });
+        expect(rows.map((r) => r.id)).toContain(b.id);
+    });
+
     it('每週重複：產生 N 筆實體、可獨立取消（T-4.3）', async () => {
         const t = createTestClient();
         await t.loginStaff(EMAILS.manager);

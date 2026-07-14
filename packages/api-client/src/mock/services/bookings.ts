@@ -128,7 +128,15 @@ export function createBookingService(engine: MockEngine) {
         /** 行事曆扁平查詢（日期範圍必帶；filters: coachIds/studentId/courseTypeId） */
         async calendar(query: { from: string; to: string; branchId?: string; coachIds?: string[]; studentId?: string; courseTypeId?: string }): Promise<BookingListItem[]> {
             await engine.begin();
-            let rows = visible().filter((b) => b.startAt >= `${query.from}T00:00:00` && b.startAt <= `${query.to}T23:59:59`);
+            // 以「當地日界」比對時間戳，而非字串比較：startAt 存為 UTC ISO（帶 Z），
+            // 在 UTC+8 時區下清晨時段（如 07:00）其 UTC 字串會落在前一日，
+            // 直接字串比較會漏掉這些預約，故轉為 epoch 毫秒比較。
+            const fromMs = new Date(`${query.from}T00:00:00`).getTime();
+            const toMs = new Date(`${query.to}T23:59:59.999`).getTime();
+            let rows = visible().filter((b) => {
+                const t = new Date(b.startAt).getTime();
+                return t >= fromMs && t <= toMs;
+            });
             if (query.branchId) rows = rows.filter((b) => b.branchId === query.branchId);
             if (query.coachIds?.length) rows = rows.filter((b) => query.coachIds!.includes(b.coachId));
             if (query.studentId) rows = rows.filter((b) => b.studentIds.includes(query.studentId!));
